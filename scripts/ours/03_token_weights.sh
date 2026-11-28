@@ -17,9 +17,11 @@ if [ "${1:-}" = "--sweep" ]; then
   for mode in source prediction; do
     for lam in 0.0 0.5 1.0 2.0; do
       compute calib_ifchat ${lam} ${mode}
-      ${LAUNCH} ${COMMON} ${G2PTQ_ARGS} $(uniform_args) --dataset calib_ifchat \
-        --exp sweep_tw_${mode}_lam${lam} \
+      exp=sweep_tw_${mode}_lam${lam}
+      [ -f ${OUT}/${MODEL_NAME}/${exp}/metrics.json ] || ${LAUNCH} ${COMMON} ${G2PTQ_ARGS} $(uniform_args) \
+        --dataset calib_ifchat --exp ${exp} \
         --token_weights ${CACHE}/token_weights/${MODEL_NAME}-calib_ifchat-${mode}-lam${lam}.pt
+      rm -rf ${OUT}/${MODEL_NAME}/${exp}/dequant_model  # only the held-out KL is needed
     done
   done
   grep -H "KL-" ${OUT}/${MODEL_NAME}/sweep_tw_*/metrics.json

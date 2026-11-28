@@ -33,9 +33,27 @@ Steps 4 and 5 take calibration-set names, so the two of us can split them across
 
 ## Colab
 
-Open `ours/colab/G2PTQ_colab.ipynb` in Colab (A100 runtime). It installs both environments,
-runs steps 0–5 in order, and backs up results to Google Drive. The full grid saves 18
-dequantized checkpoints of about 9 GB each, so keep an eye on disk space.
+**Unattended (recommended): `ours/colab/autorun.sh`, run on your laptop.** It uses the
+[Colab CLI](https://github.com/googlecolab/google-colab-cli) to keep requesting a GPU until one is free,
+starts the whole pipeline on the VM, checks on it every 15 minutes, keeps a copy of the results in
+`./colab_results/`, gets a new VM and resumes if the session dies, and releases the VM at the end.
+
+```bash
+uv tool install google-colab-cli        # once
+colab sessions                          # once: sign in to Google in the browser
+ls ~/.ssh/id_ed25519 || ssh-keygen -t ed25519
+caffeinate -i bash ours/colab/autorun.sh                 # A100 or G4, everything
+STEPS="setup 00 01" bash ours/colab/autorun.sh           # just the check run
+GPUS="A100 G4 L4" SWEEP=1 bash ours/colab/autorun.sh     # also accept L4; tune lambda first
+```
+
+The VM clones the `main` branch of this repo (set `REPO_URL`/`BRANCH` to change), so push first.
+Decisions that are manual in the step-by-step workflow are automatic: the uniform baseline is
+size-matched to the chosen bit map (`ours/colab/auto_config.py uniform`), λ/mode are picked by held-out KL
+when `SWEEP=1` (`auto_config.py tw`), and each grid model is evaluated right after quantization and its
+checkpoint deleted. `tests/test_colab_autorun.sh` rehearses the whole flow offline with a fake Colab CLI.
+
+**Interactive:** `ours/colab/G2PTQ_colab.ipynb` runs the same steps cell by cell.
 
 ## Environment
 
