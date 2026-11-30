@@ -41,8 +41,11 @@ setup() {
   nvidia-smi --query-gpu=name,memory.total --format=csv || return 1
   # Quantization environment (Python 3.12, pinned torch)
   uv venv ${QUANT_VENV} --python 3.12 -q || return 1
-  uv pip install -q --python ${QUANT_VENV}/bin/python -r requirements.txt --torch-backend=auto || return 1
+  # TORCH_BACKEND picks PyTorch's CUDA build (cu126 / cu130 / ...); it must match the nvcc used below
+  uv pip install -q --python ${QUANT_VENV}/bin/python -r requirements.txt --torch-backend=${TORCH_BACKEND:-auto} || return 1
   uv pip install -q --python ${QUANT_VENV}/bin/python packaging ninja wheel "setuptools<81" || return 1
+  echo "CUDA_HOME=${CUDA_HOME:-unset}"; nvcc --version | tail -2
+  ${QUANT_VENV}/bin/python -c "import torch; print('torch', torch.__version__, 'built for CUDA', torch.version.cuda)"
   MAX_JOBS=8 uv pip install --python ${QUANT_VENV}/bin/python --no-build-isolation \
     ./third-party/fast-hadamard-transform || return 1
   CAUSAL_CONV1D_FORCE_BUILD=TRUE MAX_JOBS=8 uv pip install --python ${QUANT_VENV}/bin/python \
