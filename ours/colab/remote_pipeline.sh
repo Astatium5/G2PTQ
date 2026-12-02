@@ -3,6 +3,7 @@
 #
 #   bash ours/colab/remote_pipeline.sh all            # setup + steps 00..05 (default)
 #   bash ours/colab/remote_pipeline.sh setup          # environments only
+#   bash ours/colab/remote_pipeline.sh setup rtn      # RTN baselines only (scripts/ours/06_rtn.sh)
 #   bash ours/colab/remote_pipeline.sh 02 03          # selected steps
 #
 # Decisions that are manual in the step-by-step workflow are automatic here:
@@ -73,6 +74,7 @@ step() {  # $1 = step id; skipped if already done (except 00, which re-downloads
         bash scripts/ours/03_token_weights.sh ;;
     04) EVAL_AFTER=1 DELETE_DEQUANT=1 bash scripts/ours/04_grid.sh ;;
     05) bash scripts/ours/05_eval.sh ;;
+    rtn) bash scripts/ours/06_rtn.sh ;;
     *) log "Unknown step ${id}"; return 1 ;;
   esac
   local rc=$?

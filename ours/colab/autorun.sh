@@ -23,7 +23,7 @@
 #   HF_TOKEN            passed to the VM if set (optional)
 set -uo pipefail
 
-GPUS=${GPUS:-"A100 G4"}
+GPUS=${GPUS:-"A100 G4 L4"}
 STEPS=${STEPS:-all}
 SWEEP=${SWEEP:-0}
 RETRY_MIN=${RETRY_MIN:-5}
