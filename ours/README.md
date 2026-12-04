@@ -23,6 +23,7 @@ All scripts run from the repo root and read `scripts/ours/config.sh`.
 | 3b | `bash scripts/ours/03_token_weights.sh` (quant env) | Token weights for every calibration set | minutes |
 | 4 | `bash scripts/ours/04_grid.sh [calib sets]` (quant env) | Main grid: 2×2 G²PTQ + GPTQ baselines, per calibration set; skips finished runs | 18 runs |
 | 5 | `bash scripts/ours/05_eval.sh` (eval env) | IFEval for BF16 + every model, `outputs/results.csv`, pooled paired bootstraps | ~19 IFEval runs |
+| 6 | `bash scripts/ours/06_rtn.sh` (quant env; IFEval needs eval env) | RTN baselines at the same sizes, no calibration: uniform 3-bit g32 and the type-aware map, with clipped and with min-max scales | 4 RTN runs + 4 IFEval runs |
 
 Before step 4, set `UNIFORM_BITS`/`UNIFORM_GS` in `config.sh` so the uniform baseline has (about) the
 same size as the type-aware map: `python ours/size/bpw.py --model <model> --w_bits_map outputs/bit_search/best_bits_map.json --w_groupsize 128`
@@ -31,38 +32,19 @@ prints the type-aware size, and `python ours/size/bpw.py --model <model> --match
 Steps 4 and 5 take calibration-set names, so the two of us can split them across GPUs:
 `GPU=0 bash scripts/ours/04_grid.sh wikitext2 calib_ifchat` and `GPU=1 bash scripts/ours/04_grid.sh calib_selfgen`.
 
-## Colab
-
-**Unattended (recommended): `ours/colab/autorun.sh`, run on your laptop.** It uses the
-[Colab CLI](https://github.com/googlecolab/google-colab-cli) to keep requesting a GPU until one is free,
-starts the whole pipeline on the VM, checks on it every 15 minutes, keeps a copy of the results in
-`./colab_results/`, gets a new VM and resumes if the session dies, and releases the VM at the end.
-
-```bash
-uv tool install google-colab-cli        # once
-colab sessions                          # once: sign in to Google in the browser
-ls ~/.ssh/id_ed25519 || ssh-keygen -t ed25519
-caffeinate -i bash ours/colab/autorun.sh                 # A100 or G4, everything
-STEPS="setup 00 01" bash ours/colab/autorun.sh           # just the check run
-GPUS="A100 G4 L4" SWEEP=1 bash ours/colab/autorun.sh     # also accept L4; tune lambda first
-```
-
-The VM clones the `main` branch of this repo (set `REPO_URL`/`BRANCH` to change), so push first.
-Decisions that are manual in the step-by-step workflow are automatic: the uniform baseline is
-size-matched to the chosen bit map (`ours/colab/auto_config.py uniform`), λ/mode are picked by held-out KL
-when `SWEEP=1` (`auto_config.py tw`), and each grid model is evaluated right after quantization and its
-checkpoint deleted. `tests/test_colab_autorun.sh` rehearses the whole flow offline with a fake Colab CLI.
-
-**Interactive:** `ours/colab/G2PTQ_colab.ipynb` runs the same steps cell by cell.
-
 ## Environment
 
-1. The upstream environment (`requirements.txt`, Python 3.12) for quantization, plus
-   `flash-linear-attention` and `causal-conv1d` (see the main README). On an A100, skip FlashAttention-3 (Hopper only).
-2. A **separate** environment for vLLM (vLLM pins its own torch): `pip install -r ours/requirements-eval.txt`
-   plus a vLLM release that supports Qwen3.5. Point `PY_EVAL` at its Python (for example
-   `export PY_EVAL=/content/venv-eval/bin/python`); the scripts use it for IFEval and the
-   self-generated data, and the quantization environment for everything else.
+`bash scripts/ours/setup_env.sh` builds both environments (set `VENV_DIR`, `TORCH_BACKEND` as needed; see its header):
+
+1. **Quantization:** the upstream environment (`requirements.txt`, Python 3.12) plus the
+   `fast-hadamard-transform` and `causal-conv1d` CUDA extensions from `third-party/`. On an A100, skip
+   FlashAttention-3 (Hopper only).
+2. **Evaluation:** a **separate** environment with vLLM (it pins its own torch) and `ours/requirements-eval.txt`.
+   Point `PY_EVAL` at its Python; the scripts use it for IFEval and the self-generated data, and the
+   quantization environment for everything else.
+
+`scripts/ours/alpine.sbatch` is the Slurm job we used on CU Boulder's Alpine cluster (CUDA toolkit, compiler and
+cache settings included).
 
 ## Files
 
@@ -81,6 +63,9 @@ checkpoint deleted. `tests/test_colab_autorun.sh` rehearses the whole flow offli
 | `ours/eval/ifeval_vllm.py` | IFEval generation (vLLM, greedy, 1280 tokens, thinking off) and per-prompt scoring; IFBench generation |
 | `ours/eval/bootstrap.py` | Paired bootstrap (95% CI, p-value, discordant counts), pooled across calibration sets |
 | `ours/eval/collect_results.py` | One CSV with settings, size, KL/PPL, IFEval, time, memory |
+| `ours/eval/poster_stats.py` | Every paired-bootstrap effect reported in the README and on the poster |
+| `ours/results/` | All results: per-model metrics and IFEval outputs, statistics, figures (`make_figures.py`) |
+| `scripts/ours/setup_env.sh`, `alpine.sbatch` | Environment setup; the Slurm job for the whole pipeline |
 | `tests/` | CPU tests (below) |
 
 ## Tests (CPU, no GPU needed)
@@ -101,9 +86,8 @@ It is a development tool, not a substitute for the GPU check run.
 
 ## Known limits
 
-- **AWQ baseline is not implemented yet.** Qwen3.5's zero-centred RMSNorm (`x·(1+w)`) and DeltaNet
-  layers need custom smoothing mappings, so an off-the-shelf AWQ run could silently be wrong.
-  GPTQ is the baseline for now.
+- **No AWQ baseline (by choice).** Qwen3.5's zero-centred RMSNorm (`x·(1+w)`) and DeltaNet layers would need
+  custom smoothing mappings for AWQ. We used RTN, GPTQ and G²PTQ as baselines instead.
 - **IFBench:** `ifeval_vllm.py --benchmark ifbench` writes `ifbench_input.jsonl`; score it with the
   official IFBench repository.
 - **Mixed-bit export:** `--export_compressed_tensors` only supports uniform 4/8-bit. Use

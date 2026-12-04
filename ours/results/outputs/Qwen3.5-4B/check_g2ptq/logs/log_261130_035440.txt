@@ -1,0 +1,91 @@
+[2026-11-30 03:54:40 | INFO] Namespace(model='./modelzoo/Qwen3.5/Qwen3.5-4B', exp='check_g2ptq', seed=42, deterministic=True, output_dir='./outputs/Qwen3.5-4B/check_g2ptq', cache_dir='./cache', offload_folder='./offload_weights/Qwen3.5-4B', offload_extra_cpu_mem=100000000000.0, dataset='calib_ifchat', nsamples=16, seq_len=2048, eval_seq_len=2048, mode='gradients', w_bits=4, a_bits=16, k_bits=16, v_bits=16, w_groupsize=128, w_bits_map=None, token_weights=None, save_dequant_model=True, a_groupsize=-1, k_groupsize=-1, v_groupsize=-1, w_asym=False, a_asym=False, k_asym=False, v_asym=False, w_clip=True, w_hclip=False, a_clip_ratio=1.0, k_clip_ratio=1.0, v_clip_ratio=1.0, ignore_attn=False, export_compressed_tensors=False, export_mtp=False, optimized_rotation_path=None, rotate=False, disable_online_rot=False, w_method='g2ptq', gptq_backend='triton', gptq_graph=True, act_order=True, num_groups=4, percdamp=0.01, alpha_kl=0.05, alpha_mse=0.01, alpha_warmup_ratio=0, kl_ratio=0.0, enable_linear_patch=False, residual_forcing_ratio=0.0, linear_patch_strength=1.0, linear_patch_ratio=0.5, kl_topk=256, true_sequential_ratio=0, moe_gate_align=False, moe_gate_align_strength=1, moe_gate_forcing=False, bsz=4, load_qmodel_path=None, save_qmodel_path=None, offload_inps=True, offload_hessians=True, layer_bsz=64, onload_gptq_bsz=-1, autotune=False, load_autotune=None, autotune_nsamples=64, autotune_min=0.0, autotune_max=3.0, autotune_stepsize=0.1, autotune_early_stop_margin=0.1, autotune_outlier_thresh=1, disable_kl=False, disable_grad=False, disable_refresh=False, approx_grad=False, approx_grad_beta=0.2, lm_eval=False, lm_eval_batch_size=32, eval_datasets=['calib_heldout_if'], attn_implementation=None, enable_torch_compile=False, enable_debug=False, model_name='Qwen3.5-4B', log_dir='./outputs/Qwen3.5-4B/check_g2ptq/logs', tokens_cache_path='./cache/tokens/Qwen3.5-4B-calib_ifchat_s16_blk2048.pt', autotune_cache_path='./outputs/Qwen3.5-4B/check_g2ptq/autotune.json', export_path='./outputs/Qwen3.5-4B/check_g2ptq/export_model', dequant_path='./outputs/Qwen3.5-4B/check_g2ptq/dequant_model', metrics_path='./outputs/Qwen3.5-4B/check_g2ptq/metrics.json', saliency_cache_path='./cache/saliency/Qwen3.5-4B-calib_ifchat_s16_blk2048_g4', gradients_cache_path='./cache/gradients/Qwen3.5-4B-calib_ifchat_s16_blk2048_g4.pt')
+[2026-11-30 03:55:08 | INFO] Fetching dataset: calib_heldout_if
+[2026-11-30 03:55:09 | INFO] Sampling 16 samples of length 2048 from calib_heldout_if...
+[2026-11-30 03:55:10 | INFO] Generating reference logits for calib_heldout_if...
+[2026-11-30 03:59:12 | INFO] GPU memory (from _get_logits): 0.14 -> 0.06 GB (-0.08 GB)
+[2026-11-30 03:59:24 | INFO] Fetching dataset: calib_ifchat
+[2026-11-30 03:59:25 | INFO] Sampling 16 samples of length 2048 from calib_ifchat...
+[2026-11-30 03:59:25 | INFO] Packed 16 sequences of 2048 tokens
+[2026-11-30 03:59:25 | INFO] Saving tokens to ./cache/tokens/Qwen3.5-4B-calib_ifchat_s16_blk2048.pt
+[2026-11-30 03:59:26 | INFO] Weight quantization settings: uniform: 4 bits, groupsize 128
+[2026-11-30 03:59:26 | INFO] Reformatting input tokens to tuple + Unsqueeze
+[2026-11-30 03:59:26 | INFO] -----G2PTQ Quantization-----
+[2026-11-30 04:02:21 | INFO] Layer 0 Stage 0 MSE Loss: block: 0.00e+00
+[2026-11-30 04:04:32 | INFO] Peak GPU Memory Usage during Model Quantization: 6.95 GB
+[2026-11-30 04:04:36 | INFO] Layer 1 Stage 0 MSE Loss: block: 2.98e-06
+[2026-11-30 04:05:14 | INFO] Peak GPU Memory Usage during Model Quantization: 7.07 GB
+[2026-11-30 04:05:15 | INFO] Layer 2 Stage 0 MSE Loss: block: 7.06e-06
+[2026-11-30 04:05:51 | INFO] Peak GPU Memory Usage during Model Quantization: 7.07 GB
+[2026-11-30 04:06:01 | INFO] Layer 3 Stage 0 MSE Loss: block: 1.44e-05
+[2026-11-30 04:06:37 | INFO] Peak GPU Memory Usage during Model Quantization: 7.14 GB
+[2026-11-30 04:06:38 | INFO] Layer 4 Stage 0 MSE Loss: block: 2.52e-05
+[2026-11-30 04:07:13 | INFO] Peak GPU Memory Usage during Model Quantization: 7.14 GB
+[2026-11-30 04:07:15 | INFO] Layer 5 Stage 0 MSE Loss: block: 3.55e-05
+[2026-11-30 04:07:50 | INFO] Peak GPU Memory Usage during Model Quantization: 7.14 GB
+[2026-11-30 04:07:52 | INFO] Layer 6 Stage 0 MSE Loss: block: 4.83e-05
+[2026-11-30 04:08:27 | INFO] Peak GPU Memory Usage during Model Quantization: 7.14 GB
+[2026-11-30 04:08:29 | INFO] Layer 7 Stage 0 MSE Loss: block: 6.52e-05
+[2026-11-30 04:09:04 | INFO] Peak GPU Memory Usage during Model Quantization: 7.17 GB
+[2026-11-30 04:09:05 | INFO] Layer 8 Stage 0 MSE Loss: block: 7.72e-05
+[2026-11-30 04:09:41 | INFO] Peak GPU Memory Usage during Model Quantization: 7.17 GB
+[2026-11-30 04:09:42 | INFO] Layer 9 Stage 0 MSE Loss: block: 9.06e-05
+[2026-11-30 04:10:18 | INFO] Peak GPU Memory Usage during Model Quantization: 7.17 GB
+[2026-11-30 04:10:19 | INFO] Layer 10 Stage 0 MSE Loss: block: 1.05e-04
+[2026-11-30 04:10:55 | INFO] Peak GPU Memory Usage during Model Quantization: 7.17 GB
+[2026-11-30 04:10:56 | INFO] Layer 11 Stage 0 MSE Loss: block: 1.24e-04
+[2026-11-30 04:11:32 | INFO] Peak GPU Memory Usage during Model Quantization: 7.20 GB
+[2026-11-30 04:11:33 | INFO] Layer 12 Stage 0 MSE Loss: block: 1.35e-04
+[2026-11-30 04:12:09 | INFO] Peak GPU Memory Usage during Model Quantization: 7.20 GB
+[2026-11-30 04:12:10 | INFO] Layer 13 Stage 0 MSE Loss: block: 1.53e-04
+[2026-11-30 04:12:45 | INFO] Peak GPU Memory Usage during Model Quantization: 7.20 GB
+[2026-11-30 04:12:47 | INFO] Layer 14 Stage 0 MSE Loss: block: 1.73e-04
+[2026-11-30 04:13:22 | INFO] Peak GPU Memory Usage during Model Quantization: 7.20 GB
+[2026-11-30 04:13:23 | INFO] Layer 15 Stage 0 MSE Loss: block: 2.16e-04
+[2026-11-30 04:13:59 | INFO] Peak GPU Memory Usage during Model Quantization: 7.22 GB
+[2026-11-30 04:14:00 | INFO] Layer 16 Stage 0 MSE Loss: block: 2.46e-04
+[2026-11-30 04:14:36 | INFO] Peak GPU Memory Usage during Model Quantization: 7.22 GB
+[2026-11-30 04:14:37 | INFO] Layer 17 Stage 0 MSE Loss: block: 2.68e-04
+[2026-11-30 04:15:13 | INFO] Peak GPU Memory Usage during Model Quantization: 7.22 GB
+[2026-11-30 04:15:14 | INFO] Layer 18 Stage 0 MSE Loss: block: 3.38e-04
+[2026-11-30 04:15:50 | INFO] Peak GPU Memory Usage during Model Quantization: 7.22 GB
+[2026-11-30 04:15:51 | INFO] Layer 19 Stage 0 MSE Loss: block: 5.12e-04
+[2026-11-30 04:16:27 | INFO] Peak GPU Memory Usage during Model Quantization: 7.25 GB
+[2026-11-30 04:16:28 | INFO] Layer 20 Stage 0 MSE Loss: block: 6.51e-04
+[2026-11-30 04:17:04 | INFO] Peak GPU Memory Usage during Model Quantization: 7.25 GB
+[2026-11-30 04:17:05 | INFO] Layer 21 Stage 0 MSE Loss: block: 8.26e-04
+[2026-11-30 04:17:41 | INFO] Peak GPU Memory Usage during Model Quantization: 7.25 GB
+[2026-11-30 04:17:42 | INFO] Layer 22 Stage 0 MSE Loss: block: 1.07e-03
+[2026-11-30 04:18:18 | INFO] Peak GPU Memory Usage during Model Quantization: 7.25 GB
+[2026-11-30 04:18:19 | INFO] Layer 23 Stage 0 MSE Loss: block: 1.38e-03
+[2026-11-30 04:18:55 | INFO] Peak GPU Memory Usage during Model Quantization: 7.27 GB
+[2026-11-30 04:18:56 | INFO] Layer 24 Stage 0 MSE Loss: block: 1.72e-03
+[2026-11-30 04:19:32 | INFO] Peak GPU Memory Usage during Model Quantization: 7.27 GB
+[2026-11-30 04:19:33 | INFO] Layer 25 Stage 0 MSE Loss: block: 2.06e-03
+[2026-11-30 04:20:09 | INFO] Peak GPU Memory Usage during Model Quantization: 7.27 GB
+[2026-11-30 04:20:10 | INFO] Layer 26 Stage 0 MSE Loss: block: 2.54e-03
+[2026-11-30 04:20:45 | INFO] Peak GPU Memory Usage during Model Quantization: 7.27 GB
+[2026-11-30 04:20:47 | INFO] Layer 27 Stage 0 MSE Loss: block: 3.21e-03
+[2026-11-30 04:21:23 | INFO] Peak GPU Memory Usage during Model Quantization: 7.30 GB
+[2026-11-30 04:21:24 | INFO] Layer 28 Stage 0 MSE Loss: block: 4.12e-03
+[2026-11-30 04:22:00 | INFO] Peak GPU Memory Usage during Model Quantization: 7.30 GB
+[2026-11-30 04:22:01 | INFO] Layer 29 Stage 0 MSE Loss: block: 5.29e-03
+[2026-11-30 04:22:37 | INFO] Peak GPU Memory Usage during Model Quantization: 7.30 GB
+[2026-11-30 04:22:38 | INFO] Layer 30 Stage 0 MSE Loss: block: 7.04e-03
+[2026-11-30 04:23:14 | INFO] Peak GPU Memory Usage during Model Quantization: 7.30 GB
+[2026-11-30 04:24:22 | INFO] Layer 31 Stage 0 KL Loss: block: 1.75e-02
+[2026-11-30 04:24:58 | INFO] Peak GPU Memory Usage during Model Quantization: 15.74 GB
+[2026-11-30 04:24:59 | INFO] GPU memory (from gptq_fwrd): 0.91 -> 0.91 GB (0.00 GB)
+[2026-11-30 04:24:59 | INFO] -----G2PTQ Quantization Done-----
+
+[2026-11-30 04:24:59 | INFO] Model Quantization Time: 0.43 hours
+[2026-11-30 04:24:59 | INFO] Peak GPU Memory Usage during Model Quantization: 15.74 GB
+[2026-11-30 04:24:59 | INFO] Peak CPU Memory Usage during Model Quantization: 19.23 GB
+[2026-11-30 04:24:59 | INFO] Evaluating KL&PPL&EAR on calib_heldout_if
+[2026-11-30 04:25:27 | INFO] GPU memory (from _get_logits): 0.14 -> 0.06 GB (-0.08 GB)
+[2026-11-30 04:26:36 | INFO] KL&PPL&EAR on calib_heldout_if: 4.01e-02, 3.88, 0.9302
+[2026-11-30 04:26:36 | INFO] 
+| KL-calib_heldout_if | PPL-calib_heldout_if | EAR-calib_heldout_if |
+| --- | --- | --- |
+| 4.01e-02 | 3.88 | 0.9302 |
+[2026-11-30 04:26:36 | INFO] Wrote metrics to ./outputs/Qwen3.5-4B/check_g2ptq/metrics.json
+[2026-11-30 04:26:36 | INFO] Saving dequantized model to ./outputs/Qwen3.5-4B/check_g2ptq/dequant_model

@@ -1,0 +1,29 @@
+{
+  "exp": "gptq_typeaware_wikitext2",
+  "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+  "w_method": "gptq",
+  "w_bits": 4,
+  "w_groupsize": 128,
+  "w_bits_map": "^linear_attn\\. -> 4 bits, groupsize 128; ^self_attn\\. -> 4 bits, groupsize 128; ^mlp\\. -> 3 bits, groupsize 128; (default) -> 4 bits, groupsize 128",
+  "w_bits_map_json": {
+    "^linear_attn\\.": 4,
+    "^self_attn\\.": 4,
+    "^mlp\\.": 3
+  },
+  "dataset": "wikitext2",
+  "nsamples": 128,
+  "seq_len": 2048,
+  "token_weights": null,
+  "rotate": false,
+  "metrics": {
+    "KL-calib_heldout_if": 0.174,
+    "PPL-calib_heldout_if": 4.02,
+    "EAR-calib_heldout_if": 0.846,
+    "KL-wikitext2": 0.102,
+    "PPL-wikitext2": 10.22,
+    "EAR-wikitext2": 0.8818
+  },
+  "quant_time_hours": 0.33859971589512294,
+  "peak_gpu_mem_gb": 2.8854713439941406,
+  "peak_cpu_mem_gb": 19.22775650024414
+}

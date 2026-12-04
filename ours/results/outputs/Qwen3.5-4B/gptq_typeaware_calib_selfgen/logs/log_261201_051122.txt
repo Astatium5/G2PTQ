@@ -1,0 +1,29 @@
+[2026-12-01 05:11:22 | INFO] Namespace(model='./modelzoo/Qwen3.5/Qwen3.5-4B', exp='gptq_typeaware_calib_selfgen', seed=42, deterministic=True, output_dir='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen', cache_dir='./cache', offload_folder='./offload_weights/Qwen3.5-4B', offload_extra_cpu_mem=100000000000.0, dataset='calib_selfgen', nsamples=128, seq_len=2048, eval_seq_len=2048, mode='gradients', w_bits=4, a_bits=16, k_bits=16, v_bits=16, w_groupsize=128, w_bits_map=[(re.compile('^linear_attn\\.'), 4, None), (re.compile('^self_attn\\.'), 4, None), (re.compile('^mlp\\.'), 3, None)], token_weights=None, save_dequant_model=True, a_groupsize=-1, k_groupsize=-1, v_groupsize=-1, w_asym=False, a_asym=False, k_asym=False, v_asym=False, w_clip=True, w_hclip=False, a_clip_ratio=1.0, k_clip_ratio=1.0, v_clip_ratio=1.0, ignore_attn=False, export_compressed_tensors=False, export_mtp=False, optimized_rotation_path=None, rotate=False, disable_online_rot=False, w_method='gptq', gptq_backend='triton', gptq_graph=True, act_order=True, num_groups=4, percdamp=0.01, alpha_kl=0.05, alpha_mse=0.01, alpha_warmup_ratio=0, kl_ratio=0.0, enable_linear_patch=False, residual_forcing_ratio=0.0, linear_patch_strength=1.0, linear_patch_ratio=0.5, kl_topk=-1, true_sequential_ratio=0, moe_gate_align=False, moe_gate_align_strength=1, moe_gate_forcing=False, bsz=4, load_qmodel_path=None, save_qmodel_path=None, offload_inps=True, offload_hessians=True, layer_bsz=64, onload_gptq_bsz=-1, autotune=False, load_autotune=None, autotune_nsamples=64, autotune_min=0.0, autotune_max=3.0, autotune_stepsize=0.1, autotune_early_stop_margin=0.1, autotune_outlier_thresh=1, disable_kl=False, disable_grad=False, disable_refresh=False, approx_grad=False, approx_grad_beta=0.2, lm_eval=False, lm_eval_batch_size=32, eval_datasets=['calib_heldout_if', 'wikitext2'], attn_implementation=None, enable_torch_compile=False, enable_debug=False, model_name='Qwen3.5-4B', log_dir='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/logs', tokens_cache_path='./cache/tokens/Qwen3.5-4B-calib_selfgen_s128_blk2048.pt', autotune_cache_path='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/autotune.json', export_path='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/export_model', dequant_path='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/dequant_model', metrics_path='./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/metrics.json', saliency_cache_path='./cache/saliency/Qwen3.5-4B-calib_selfgen_s128_blk2048_g4', gradients_cache_path='./cache/gradients/Qwen3.5-4B-calib_selfgen_s128_blk2048_g4.pt')
+[2026-12-01 05:11:31 | INFO] Fetching dataset: calib_heldout_if
+[2026-12-01 05:11:31 | INFO] Sampling 128 samples of length 2048 from calib_heldout_if...
+[2026-12-01 05:11:32 | INFO] Loading reference logits for calib_heldout_if...
+[2026-12-01 05:11:38 | INFO] Fetching dataset: wikitext2
+[2026-12-01 05:11:38 | INFO] Sampling 128 samples of length 2048 from wikitext2...
+[2026-12-01 05:11:39 | INFO] Loading reference logits for wikitext2...
+[2026-12-01 05:11:44 | INFO] Loading tokens from ./cache/tokens/Qwen3.5-4B-calib_selfgen_s128_blk2048.pt
+[2026-12-01 05:11:44 | INFO] Weight quantization settings: ^linear_attn\. -> 4 bits, groupsize 128; ^self_attn\. -> 4 bits, groupsize 128; ^mlp\. -> 3 bits, groupsize 128; (default) -> 4 bits, groupsize 128
+[2026-12-01 05:11:44 | INFO] Reformatting input tokens to tuple + Unsqueeze
+[2026-12-01 05:11:44 | INFO] -----GPTQ Quantization-----
+[2026-12-01 05:31:55 | INFO] GPU memory (from gptq_fwrd): 0.47 -> 0.47 GB (0.00 GB)
+[2026-12-01 05:31:55 | INFO] -----GPTQ Quantization Done-----
+
+[2026-12-01 05:31:55 | INFO] Model Quantization Time: 0.34 hours
+[2026-12-01 05:31:55 | INFO] Peak GPU Memory Usage during Model Quantization: 2.89 GB
+[2026-12-01 05:31:55 | INFO] Peak CPU Memory Usage during Model Quantization: 19.23 GB
+[2026-12-01 05:31:55 | INFO] Evaluating KL&PPL&EAR on calib_heldout_if
+[2026-12-01 05:32:23 | INFO] GPU memory (from _get_logits): 0.14 -> 0.06 GB (-0.08 GB)
+[2026-12-01 05:33:10 | INFO] KL&PPL&EAR on calib_heldout_if: 9.82e-02, 4.04, 0.8893
+[2026-12-01 05:33:10 | INFO] Evaluating KL&PPL&EAR on wikitext2
+[2026-12-01 05:33:47 | INFO] GPU memory (from _get_logits): 1.31 -> 1.23 GB (-0.08 GB)
+[2026-12-01 05:34:56 | INFO] KL&PPL&EAR on wikitext2: 1.66e-01, 10.87, 0.8449
+[2026-12-01 05:34:56 | INFO] 
+| KL-calib_heldout_if | PPL-calib_heldout_if | EAR-calib_heldout_if | KL-wikitext2 | PPL-wikitext2 | EAR-wikitext2 |
+| --- | --- | --- | --- | --- | --- |
+| 9.82e-02 | 4.04 | 0.8893 | 1.66e-01 | 10.87 | 0.8449 |
+[2026-12-01 05:34:56 | INFO] Wrote metrics to ./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/metrics.json
+[2026-12-01 05:34:56 | INFO] Saving dequantized model to ./outputs/Qwen3.5-4B/gptq_typeaware_calib_selfgen/dequant_model

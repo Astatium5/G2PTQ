@@ -1,6 +1,8 @@
 #!/bin/bash
-# RTN floor at the same sizes: uniform 3-bit g32 (3.5 bpw) and the searched type-aware map at g128.
-# Needs only the model and wikitext (no calibration build). Finished runs are skipped.
+# RTN baselines at the same sizes as the grid: uniform 3-bit g32 (3.5 bpw) and the searched type-aware
+# map at g128 (3.49 bpw), each with clipped scales (--w_clip, as in the grid; rtnclip_*) and with plain
+# min-max scales (rtn_*). Needs only the model and wikitext (no calibration build). Finished runs are skipped.
+# On machines with less than ~110 GB of RAM, add --offload_extra_cpu_mem 4e9 to the quantization command.
 set -euo pipefail
 source scripts/ours/config.sh
 
@@ -17,7 +19,9 @@ fi
 # Held-out instruction set only if it was built (step 00); IFEval is the main metric either way
 EVALS=wikitext2; [ -f ./datasets/calib/calib_heldout_if.jsonl ] && EVALS="${EVAL_SETS[*]}"
 
-for spec in "rtn_uniform|--w_bits 3 --w_groupsize 32" \
+for spec in "rtnclip_uniform|--w_clip --w_bits 3 --w_groupsize 32" \
+            "rtnclip_typeaware|--w_clip --w_bits 4 --w_groupsize 128 --w_bits_map ${MAP}" \
+            "rtn_uniform|--w_bits 3 --w_groupsize 32" \
             "rtn_typeaware|--w_bits 4 --w_groupsize 128 --w_bits_map ${MAP}"; do
   name=${spec%%|*}; args=${spec#*|}; dir=${OUT}/${MODEL_NAME}/${name}
   if [ -f ${dir}/ifeval/summary.json ]; then

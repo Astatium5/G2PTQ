@@ -1,0 +1,22 @@
+{
+  "exp": "rtnclip_uniform",
+  "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+  "w_method": "rtn",
+  "w_bits": 3,
+  "w_groupsize": 32,
+  "w_bits_map": "uniform: 3 bits, groupsize 32",
+  "w_bits_map_json": null,
+  "dataset": "wikitext2",
+  "nsamples": 128,
+  "seq_len": 2048,
+  "token_weights": null,
+  "rotate": false,
+  "metrics": {
+    "KL-wikitext2": 0.313,
+    "PPL-wikitext2": 12.95,
+    "EAR-wikitext2": 0.7797
+  },
+  "quant_time_hours": 0.02696770085228814,
+  "peak_gpu_mem_gb": 0.44342041015625,
+  "peak_cpu_mem_gb": 19.463802337646484
+}

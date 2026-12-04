@@ -1,0 +1,12 @@
+configuration,wikitext2 (raw text),Instruction-following chat,Self-generated,mean
+GPTQ uniform,70.61,75.42,77.45,74.49
+GPTQ type-aware,71.16,80.96,79.11,77.08
+G²PTQ uniform,71.16,79.48,77.82,76.15
+G²PTQ type-aware,73.01,78.93,80.41,77.45
+G²PTQ uniform + token weights,73.94,78.37,77.45,76.59
+G²PTQ type-aware + token weights,72.64,78.56,79.67,76.96
+"RTN uniform (clipped scales), no calibration",72.46,72.46,72.46,72.46
+"RTN type-aware (clipped scales), no calibration",73.01,73.01,73.01,73.01
+"RTN uniform (min-max scales), no calibration",66.17,66.17,66.17,66.17
+"RTN type-aware (min-max scales), no calibration",66.91,66.91,66.91,66.91
+BF16 (unquantized),80.04,80.04,80.04,80.04

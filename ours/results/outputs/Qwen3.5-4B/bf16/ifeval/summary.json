@@ -1,0 +1,13 @@
+{
+  "n_prompts": 541,
+  "prompt_level_strict_acc": 0.800369685767098,
+  "inst_level_strict_acc": 0.8597122302158273,
+  "prompt_level_loose_acc": 0.8428835489833642,
+  "inst_level_loose_acc": 0.8920863309352518,
+  "frac_hit_max_tokens": 0.04436229205175601,
+  "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+  "benchmark": "ifeval",
+  "max_tokens": 1280,
+  "thinking": false,
+  "generation_seconds": 30.414302349090576
+}

@@ -1,0 +1,13 @@
+{
+  "n_prompts": 541,
+  "prompt_level_strict_acc": 0.7837338262476895,
+  "inst_level_strict_acc": 0.8489208633093526,
+  "prompt_level_loose_acc": 0.822550831792976,
+  "inst_level_loose_acc": 0.8764988009592326,
+  "frac_hit_max_tokens": 0.051756007393715345,
+  "model": "./outputs/Qwen3.5-4B/g2ptq_uniform_tw_calib_ifchat/dequant_model",
+  "benchmark": "ifeval",
+  "max_tokens": 1280,
+  "thinking": false,
+  "generation_seconds": 30.1753089427948
+}

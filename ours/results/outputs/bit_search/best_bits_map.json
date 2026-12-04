@@ -1,0 +1,5 @@
+{
+  "^linear_attn\\.": 4,
+  "^self_attn\\.": 4,
+  "^mlp\\.": 3
+}

@@ -5,7 +5,7 @@ MODEL=${MODEL:-./modelzoo/Qwen3.5/Qwen3.5-4B}
 MODEL_NAME=$(basename "${MODEL}")
 GPU=${GPU:-0}
 # Python for vLLM steps (IFEval, self-generated data). vLLM pins its own torch, so it usually
-# lives in a separate environment, e.g. PY_EVAL=/content/venv-eval/bin/python on Colab.
+# lives in a separate environment, e.g. PY_EVAL=~/venv-eval/bin/python.
 PY_EVAL=${PY_EVAL:-python}
 export CUDA_VISIBLE_DEVICES=${GPU}
 

@@ -1,0 +1,54 @@
+{
+  "metric": "prompt_strict",
+  "n_prompts": 541,
+  "pairs": [
+    {
+      "pair": "./outputs/Qwen3.5-4B/g2ptq_uniform_wikitext2/ifeval/responses.jsonl:./outputs/Qwen3.5-4B/g2ptq_typeaware_tw_wikitext2/ifeval/responses.jsonl",
+      "acc_A": 0.711645101663586,
+      "acc_B": 0.7264325323475046,
+      "diff_pp": 1.4787430683918634,
+      "ci95_pp": [
+        -2.2181146025878005,
+        5.175600739371535
+      ],
+      "p_B_not_better": 0.2366,
+      "B_only_correct": 58,
+      "A_only_correct": 50
+    },
+    {
+      "pair": "./outputs/Qwen3.5-4B/g2ptq_uniform_calib_ifchat/ifeval/responses.jsonl:./outputs/Qwen3.5-4B/g2ptq_typeaware_tw_calib_ifchat/ifeval/responses.jsonl",
+      "acc_A": 0.7948243992606284,
+      "acc_B": 0.7855822550831792,
+      "diff_pp": -0.9242144177449174,
+      "ci95_pp": [
+        -4.251386321626617,
+        2.4029574861367835
+      ],
+      "p_B_not_better": 0.7295,
+      "B_only_correct": 38,
+      "A_only_correct": 43
+    },
+    {
+      "pair": "./outputs/Qwen3.5-4B/g2ptq_uniform_calib_selfgen/ifeval/responses.jsonl:./outputs/Qwen3.5-4B/g2ptq_typeaware_tw_calib_selfgen/ifeval/responses.jsonl",
+      "acc_A": 0.7781885397412199,
+      "acc_B": 0.7966728280961183,
+      "diff_pp": 1.8484288354898348,
+      "ci95_pp": [
+        -1.2939001848428837,
+        5.175600739371535
+      ],
+      "p_B_not_better": 0.137,
+      "B_only_correct": 45,
+      "A_only_correct": 35
+    }
+  ],
+  "pooled": {
+    "diff_pp": 0.8009858287122612,
+    "ci95_pp": [
+      -1.2322858903265554,
+      2.8342575477510805
+    ],
+    "p_B_not_better": 0.219,
+    "pairs_with_gain": 2
+  }
+}

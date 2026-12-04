@@ -1,0 +1,29 @@
+{
+  "exp": "g2ptq_typeaware_tw_calib_selfgen",
+  "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+  "w_method": "g2ptq",
+  "w_bits": 4,
+  "w_groupsize": 128,
+  "w_bits_map": "^linear_attn\\. -> 4 bits, groupsize 128; ^self_attn\\. -> 4 bits, groupsize 128; ^mlp\\. -> 3 bits, groupsize 128; (default) -> 4 bits, groupsize 128",
+  "w_bits_map_json": {
+    "^linear_attn\\.": 4,
+    "^self_attn\\.": 4,
+    "^mlp\\.": 3
+  },
+  "dataset": "calib_selfgen",
+  "nsamples": 128,
+  "seq_len": 2048,
+  "token_weights": "./cache/token_weights/Qwen3.5-4B-calib_selfgen-source-lam1.0.pt",
+  "rotate": false,
+  "metrics": {
+    "KL-calib_heldout_if": 0.0897,
+    "PPL-calib_heldout_if": 4.04,
+    "EAR-calib_heldout_if": 0.8969,
+    "KL-wikitext2": 0.177,
+    "PPL-wikitext2": 10.77,
+    "EAR-wikitext2": 0.8432
+  },
+  "quant_time_hours": 0.8522951773140166,
+  "peak_gpu_mem_gb": 15.50394868850708,
+  "peak_cpu_mem_gb": 21.594200134277344
+}

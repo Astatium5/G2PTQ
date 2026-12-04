@@ -1,0 +1,13 @@
+{
+  "n_prompts": 541,
+  "prompt_level_strict_acc": 0.7060998151571165,
+  "inst_level_strict_acc": 0.7925659472422062,
+  "prompt_level_loose_acc": 0.7486136783733827,
+  "inst_level_loose_acc": 0.8249400479616307,
+  "frac_hit_max_tokens": 0.13863216266173753,
+  "model": "./outputs/Qwen3.5-4B/gptq_uniform_wikitext2/dequant_model",
+  "benchmark": "ifeval",
+  "max_tokens": 1280,
+  "thinking": false,
+  "generation_seconds": 34.99371409416199
+}

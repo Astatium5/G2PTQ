@@ -1,0 +1,13 @@
+{
+  "n_prompts": 541,
+  "prompt_level_strict_acc": 0.7301293900184843,
+  "inst_level_strict_acc": 0.8009592326139089,
+  "prompt_level_loose_acc": 0.7652495378927912,
+  "inst_level_loose_acc": 0.8309352517985612,
+  "frac_hit_max_tokens": 0.18484288354898337,
+  "model": "/dev/shm/out/Qwen3.5-4B/rtnclip_typeaware/dequant_model",
+  "benchmark": "ifeval",
+  "max_tokens": 1280,
+  "thinking": false,
+  "generation_seconds": 46.006330490112305
+}

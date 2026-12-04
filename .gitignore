@@ -18,3 +18,10 @@
 *CLAUDE.md
 /.codex
 *AGENTS.md
+# Local files
+.DS_Store
+*.tgz
+*.zip
+*.bak
+/.venvs*
+/results/

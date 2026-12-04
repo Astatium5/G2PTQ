@@ -1,0 +1,29 @@
+{
+  "exp": "search_rtn_g128_de3_at3_ff3",
+  "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+  "w_method": "rtn",
+  "w_bits": 3,
+  "w_groupsize": 128,
+  "w_bits_map": "^linear_attn\\. -> 3 bits, groupsize 128; ^self_attn\\. -> 3 bits, groupsize 128; ^mlp\\. -> 3 bits, groupsize 128; (default) -> 3 bits, groupsize 128",
+  "w_bits_map_json": {
+    "^linear_attn\\.": 3,
+    "^self_attn\\.": 3,
+    "^mlp\\.": 3
+  },
+  "dataset": "calib_ifchat",
+  "nsamples": 128,
+  "seq_len": 2048,
+  "token_weights": null,
+  "rotate": false,
+  "metrics": {
+    "KL-calib_heldout_if": 0.368,
+    "PPL-calib_heldout_if": 4.73,
+    "EAR-calib_heldout_if": 0.7714,
+    "KL-wikitext2": 0.382,
+    "PPL-wikitext2": 13.19,
+    "EAR-wikitext2": 0.753
+  },
+  "quant_time_hours": 0.01937790890534719,
+  "peak_gpu_mem_gb": 0.5213546752929688,
+  "peak_cpu_mem_gb": 19.2274169921875
+}

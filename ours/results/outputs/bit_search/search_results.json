@@ -1,0 +1,203 @@
+{
+  "settings": {
+    "model": "./modelzoo/Qwen3.5/Qwen3.5-4B",
+    "budget": 3.5,
+    "bits_choices": [
+      3,
+      4
+    ],
+    "w_groupsize": 128,
+    "method": "rtn",
+    "dataset": "calib_ifchat",
+    "nsamples": 128,
+    "seq_len": 2048,
+    "eval_datasets": [
+      "calib_heldout_if",
+      "wikitext2"
+    ],
+    "select_on": null,
+    "confirm_top": 2,
+    "confirm_method": "gptq",
+    "skip_sensitivity": false,
+    "out_dir": "./outputs/bit_search",
+    "output_dir": "./outputs",
+    "cache_dir": "./cache",
+    "seed": 42,
+    "launcher": "python -m torch.distributed.run --nnodes=1 --nproc_per_node=1 --rdzv_endpoint=localhost:29500 ./ptq.py",
+    "extra_args": "--deterministic --w_clip --bsz 4 --layer_bsz 64",
+    "gptq_args": "--act_order --gptq_backend triton --num_groups 4",
+    "dry_run": false,
+    "rerun": false
+  },
+  "sensitivity": {
+    "deltanet": {
+      "metrics": {
+        "KL-calib_heldout_if": 0.118,
+        "PPL-calib_heldout_if": 4.0,
+        "EAR-calib_heldout_if": 0.8753,
+        "KL-wikitext2": 0.153,
+        "PPL-wikitext2": 10.95,
+        "EAR-wikitext2": 0.8532
+      },
+      "score": -2.007194006053087
+    },
+    "attention": {
+      "metrics": {
+        "KL-calib_heldout_if": 0.0655,
+        "PPL-calib_heldout_if": 3.99,
+        "EAR-calib_heldout_if": 0.9095,
+        "KL-wikitext2": 0.0715,
+        "PPL-wikitext2": 9.96,
+        "EAR-wikitext2": 0.9002
+      },
+      "score": -2.681881482811553
+    },
+    "ffn": {
+      "metrics": {
+        "KL-calib_heldout_if": 0.155,
+        "PPL-calib_heldout_if": 4.11,
+        "EAR-calib_heldout_if": 0.8543,
+        "KL-wikitext2": 0.176,
+        "PPL-wikitext2": 10.69,
+        "EAR-wikitext2": 0.8372
+      },
+      "score": -1.8008007230034377
+    }
+  },
+  "candidates": [
+    {
+      "bits": {
+        "deltanet": 4,
+        "attention": 4,
+        "ffn": 3
+      },
+      "bits_map": {
+        "^linear_attn\\.": 4,
+        "^self_attn\\.": 4,
+        "^mlp\\.": 3
+      },
+      "bpw": 3.489705882352941,
+      "metrics": {
+        "KL-calib_heldout_if": 0.206,
+        "PPL-calib_heldout_if": 4.29,
+        "EAR-calib_heldout_if": 0.8316,
+        "KL-wikitext2": 0.233,
+        "PPL-wikitext2": 11.2,
+        "EAR-wikitext2": 0.8127
+      },
+      "score": -1.518297967804496
+    },
+    {
+      "bits": {
+        "deltanet": 4,
+        "attention": 3,
+        "ffn": 3
+      },
+      "bits_map": {
+        "^linear_attn\\.": 4,
+        "^self_attn\\.": 3,
+        "^mlp\\.": 3
+      },
+      "bpw": 3.4073529411764705,
+      "metrics": {
+        "KL-calib_heldout_if": 0.257,
+        "PPL-calib_heldout_if": 4.45,
+        "EAR-calib_heldout_if": 0.8121,
+        "KL-wikitext2": 0.279,
+        "PPL-wikitext2": 11.64,
+        "EAR-wikitext2": 0.7925
+      },
+      "score": -1.3176113456238443
+    },
+    {
+      "bits": {
+        "deltanet": 3,
+        "attention": 4,
+        "ffn": 3
+      },
+      "bits_map": {
+        "^linear_attn\\.": 3,
+        "^self_attn\\.": 4,
+        "^mlp\\.": 3
+      },
+      "bpw": 3.2073529411764707,
+      "metrics": {
+        "KL-calib_heldout_if": 0.303,
+        "PPL-calib_heldout_if": 4.46,
+        "EAR-calib_heldout_if": 0.7929,
+        "KL-wikitext2": 0.327,
+        "PPL-wikitext2": 12.48,
+        "EAR-wikitext2": 0.7735
+      },
+      "score": -1.1559087907788257
+    },
+    {
+      "bits": {
+        "deltanet": 3,
+        "attention": 3,
+        "ffn": 3
+      },
+      "bits_map": {
+        "^linear_attn\\.": 3,
+        "^self_attn\\.": 3,
+        "^mlp\\.": 3
+      },
+      "bpw": 3.125,
+      "metrics": {
+        "KL-calib_heldout_if": 0.368,
+        "PPL-calib_heldout_if": 4.73,
+        "EAR-calib_heldout_if": 0.7714,
+        "KL-wikitext2": 0.382,
+        "PPL-wikitext2": 13.19,
+        "EAR-wikitext2": 0.753
+      },
+      "score": -0.981003505594384
+    }
+  ],
+  "confirm": [
+    {
+      "bits": {
+        "deltanet": 4,
+        "attention": 4,
+        "ffn": 3
+      },
+      "metrics": {
+        "KL-calib_heldout_if": 0.0926,
+        "PPL-calib_heldout_if": 4.0,
+        "EAR-calib_heldout_if": 0.8926,
+        "KL-wikitext2": 0.164,
+        "PPL-wikitext2": 10.62,
+        "EAR-wikitext2": 0.8465
+      },
+      "score": -2.0936774942439706
+    },
+    {
+      "bits": {
+        "deltanet": 4,
+        "attention": 3,
+        "ffn": 3
+      },
+      "metrics": {
+        "KL-calib_heldout_if": 0.102,
+        "PPL-calib_heldout_if": 4.04,
+        "EAR-calib_heldout_if": 0.8871,
+        "KL-wikitext2": 0.185,
+        "PPL-wikitext2": 11.07,
+        "EAR-wikitext2": 0.8347
+      },
+      "score": -1.9850909598008393
+    }
+  ],
+  "best": {
+    "bits": {
+      "deltanet": 4,
+      "attention": 4,
+      "ffn": 3
+    },
+    "bits_map": {
+      "^linear_attn\\.": 4,
+      "^self_attn\\.": 4,
+      "^mlp\\.": 3
+    }
+  }
+}

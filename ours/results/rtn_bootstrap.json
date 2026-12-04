@@ -1,0 +1,200 @@
+{
+ "RTN type-aware vs RTN uniform": {
+  "diff_pp": 0.5545286506469501,
+  "ci95": [
+   -3.3271719038817005,
+   4.436229205175601
+  ],
+  "p_not_better": 0.4109,
+  "n_prompts": 541
+ },
+ "GPTQ uniform vs RTN uniform": {
+  "diff_pp": 2.033271719038817,
+  "ci95": [
+   -1.170671595810227,
+   5.29882932840419
+  ],
+  "p_not_better": 0.1097,
+  "n_prompts": 541
+ },
+ "G2PTQ uniform vs RTN uniform": {
+  "diff_pp": 3.6968576709796674,
+  "ci95": [
+   0.43130006161429457,
+   6.962415280345041
+  ],
+  "p_not_better": 0.0134,
+  "n_prompts": 541
+ },
+ "GPTQ type-aware vs RTN type-aware": {
+  "diff_pp": 4.066543438077634,
+  "ci95": [
+   0.9242144177449171,
+   7.332101047443006
+  ],
+  "p_not_better": 0.0044,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware vs RTN type-aware": {
+  "diff_pp": 4.436229205175601,
+  "ci95": [
+   1.1706715958102278,
+   7.763401109057301
+  ],
+  "p_not_better": 0.0046,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware vs RTN uniform": {
+  "diff_pp": 4.990757855822551,
+  "ci95": [
+   1.6019716574245224,
+   8.441158348736906
+  ],
+  "p_not_better": 0.0021,
+  "n_prompts": 541
+ },
+ "GPTQ uniform wikitext2 vs RTN uniform": {
+  "diff_pp": -1.8484288354898337,
+  "ci95": [
+   -5.914972273567468,
+   2.2181146025878005
+  ],
+  "p_not_better": 0.8324,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware selfgen vs RTN uniform": {
+  "diff_pp": 7.948243992606285,
+  "ci95": [
+   4.066543438077634,
+   11.829944547134936
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "RTN uniform vs BF16": {
+  "diff_pp": -7.578558225508318,
+  "ci95": [
+   -11.275415896487985,
+   -3.8817005545286505
+  ],
+  "p_not_better": 1.0,
+  "n_prompts": 541
+ },
+ "RTN type-aware vs BF16": {
+  "diff_pp": -7.024029574861368,
+  "ci95": [
+   -10.536044362292053,
+   -3.3271719038817005
+  ],
+  "p_not_better": 0.9999,
+  "n_prompts": 541
+ },
+ "RTN min-max type-aware vs RTN min-max uniform": {
+  "diff_pp": 0.7393715341959335,
+  "ci95": [
+   -3.512014787430684,
+   4.990757855822551
+  ],
+  "p_not_better": 0.3788,
+  "n_prompts": 541
+ },
+ "GPTQ uniform vs RTN min-max uniform": {
+  "diff_pp": 8.317929759704251,
+  "ci95": [
+   4.621072088724584,
+   12.014787430683919
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "G2PTQ uniform vs RTN min-max uniform": {
+  "diff_pp": 9.981515711645102,
+  "ci95": [
+   6.469500924214418,
+   13.801601971657423
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "GPTQ type-aware vs RTN min-max type-aware": {
+  "diff_pp": 10.166358595194085,
+  "ci95": [
+   6.592729513247073,
+   13.863216266173753
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware vs RTN min-max type-aware": {
+  "diff_pp": 10.536044362292053,
+  "ci95": [
+   7.024029574861368,
+   14.109673444239062
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware vs RTN min-max uniform": {
+  "diff_pp": 11.275415896487985,
+  "ci95": [
+   7.640172520024644,
+   14.972273567467653
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "GPTQ uniform wikitext2 vs RTN min-max uniform": {
+  "diff_pp": 4.436229205175601,
+  "ci95": [
+   0.36968576709796674,
+   8.502772643253234
+  ],
+  "p_not_better": 0.0177,
+  "n_prompts": 541
+ },
+ "G2PTQ type-aware selfgen vs RTN min-max uniform": {
+  "diff_pp": 14.232902033271719,
+  "ci95": [
+   10.166358595194085,
+   18.299445471349355
+  ],
+  "p_not_better": 0.0,
+  "n_prompts": 541
+ },
+ "RTN min-max uniform vs BF16": {
+  "diff_pp": -13.863216266173753,
+  "ci95": [
+   -17.744916820702404,
+   -9.981515711645102
+  ],
+  "p_not_better": 1.0,
+  "n_prompts": 541
+ },
+ "RTN min-max type-aware vs BF16": {
+  "diff_pp": -13.123844731977819,
+  "ci95": [
+   -17.375231053604438,
+   -8.872458410351202
+  ],
+  "p_not_better": 1.0,
+  "n_prompts": 541
+ },
+ "RTN (clipped) vs RTN min-max, uniform": {
+  "diff_pp": 6.284658040665435,
+  "ci95": [
+   2.4029574861367835,
+   10.166358595194085
+  ],
+  "p_not_better": 0.0006,
+  "n_prompts": 541
+ },
+ "RTN (clipped) vs RTN min-max, type-aware": {
+  "diff_pp": 6.099815157116451,
+  "ci95": [
+   2.033271719038817,
+   10.166358595194085
+  ],
+  "p_not_better": 0.0021,
+  "n_prompts": 541
+ }
+}
